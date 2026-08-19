@@ -1,0 +1,38 @@
+# TEAM.yaml â€” managed by the e2em team
+# See iwhi-sdlc-agent-setup/README.md for the full field reference.
+
+team: e2em
+jira_project: UHM
+
+code_repos:
+  - repo: ibm-webmethods/uhm-skywalking
+    local_name: uhm-skywalking
+    type: backend
+    branch: main
+    index_branch: main
+    code_base_branch: main
+    package_root: org.apache.skywalking
+    api_path_prefix: /graphql
+    test_module: "# TODO: fill in"
+    migration_path: "# TODO: fill in"
+    test_framework: junit5
+
+  - repo: ibm-webmethods/uhm-webapp
+    local_name: uhm-webapp
+    type: backend
+    branch: main
+    index_branch: main
+    code_base_branch: main
+    package_root: "# TODO: fill in"
+    api_path_prefix: "# TODO: fill in"
+    test_module: "# TODO: fill in"
+    migration_path: "# TODO: fill in"
+    test_framework: junit5
+
+  - repo: ibm-webmethods/uhm-webapp
+    local_name: uhm-webapp
+    type: frontend
+    branch: main
+    index_branch: main
+    code_base_branch: main
+    test_framework: jasmine
