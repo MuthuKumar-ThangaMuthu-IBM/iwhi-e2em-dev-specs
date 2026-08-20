@@ -1,0 +1,5 @@
+# .okf/scan-state.yaml — managed by sdlc-okf-generate, do not edit manually
+last_scanned:
+  uhm-skywalking: "8664b80fe601c8704543bec8cbeec121c7aa589f"
+  uhm-webapp: "41dcd7194362e6f6274e39634df55aaee97b3b8f"
+last_run: "2025-08-19T17:15:00Z"

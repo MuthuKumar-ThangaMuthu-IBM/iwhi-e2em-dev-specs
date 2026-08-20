@@ -1,0 +1,92 @@
+openapi: "3.0.3"
+info:
+  title: uhm-skywalking GraphQL API
+  description: |
+    uhm-skywalking exposes a GraphQL endpoint at /graphql (port 12800).
+    This file documents the GraphQL schema domains as pseudo-OpenAPI for OKF reference.
+    For the actual schema, see the .graphqls files in:
+    e2e-monitoring/query-graphql-plugin/src/main/resources/query-protocol/
+  version: "master @ 8664b80f"
+  contact:
+    name: e2em team
+servers:
+  - url: http://uhm-skywalking:12800
+    description: OAP server (in-cluster)
+
+paths:
+  /graphql:
+    post:
+      summary: GraphQL endpoint
+      description: |
+        All queries and mutations are submitted as GraphQL over HTTP POST.
+        Key query domains (from .graphqls schema files):
+          - metadata: services, service instances, endpoints
+          - trace: distributed traces, spans
+          - metric: metric values, heatmaps, percentiles
+          - alarm: alarm messages, alarm rules
+          - topology: service topology graph
+          - log: log entries
+          - dashboard: dashboard templates
+          - event: platform events
+          - anomaly_detection: anomaly config and results
+          - rca_report: root-cause analysis reports
+          - cleanup_job_config / cleanup_job_results / cleanup_metadata: data lifecycle
+          - dedicated_customer_index / dedicated_installation_mapping: multi-tenancy
+          - dedicated_storage_config / realm_name_mapping: tenant config
+          - tenant_secrets: API key management
+          - mq_configuration: MQ adapter config
+          - export_trace_metrics: trace/metric export
+          - account: user account management
+          - health: system health
+          - version: API version
+          - system_configurations: system-wide config
+          - group: service groups
+          - rule: alarm rule definitions
+          - aggregation: metric aggregation
+          - collector_perf_metrics: OAP collector performance
+          - es_template: Elasticsearch index template management
+          - export_tenant_config / export_limit: tenant export limits
+          - customsegment: custom trace segments
+          - top-n-records: top-N metric records
+          - cacheRefresh: cache refresh mutations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                query:
+                  type: string
+                  description: GraphQL query or mutation string
+                variables:
+                  type: object
+                  description: GraphQL variables
+              required:
+                - query
+      responses:
+        "200":
+          description: GraphQL response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                  errors:
+                    type: array
+                    items:
+                      type: object
+
+  /health:
+    get:
+      summary: OAP health check
+      description: GraphQL schema domain - health.graphqls
+      responses:
+        "200":
+          description: Health status
+
+# TODO: verify — full schema details require reading each .graphqls file.
+# Key files to review for request/response types:
+#   metadata.graphqls, trace.graphqls, metric.graphqls, alarm.graphqls, topology.graphqls
