@@ -1,0 +1,238 @@
+openapi: "3.0.3"
+info:
+  title: uhm-webapp REST API
+  description: |
+    uhm-webapp Spring Boot WAR exposing REST endpoints on port 8080.
+    Multiple auth stacks — CA3S/Keycloak, MCSP, CP4i — each with their own controller set.
+    Active (non-commented) endpoints documented below.
+  version: "master @ 41dcd719"
+  contact:
+    name: e2em team
+servers:
+  - url: http://uhm-webapp:8080
+    description: Spring Boot webapp (in-cluster)
+
+paths:
+  /rest/uhm/graphql:
+    post:
+      summary: GraphQL proxy to uhm-skywalking
+      description: Proxies GraphQL requests to uhm-skywalking:12800/graphql. Requires auth.
+      tags: [GraphQL Proxy]
+      responses:
+        "200":
+          description: GraphQL response from uhm-skywalking
+
+  /login:
+    get:
+      summary: CA3S/Keycloak login
+      tags: [Auth - CA3S]
+      responses:
+        "200": { description: Login page or redirect }
+
+  /logout:
+    get:
+      summary: Logout
+      tags: [Auth - CA3S]
+      responses:
+        "302": { description: Redirect after logout }
+
+  /user:
+    get:
+      summary: Get current user info
+      tags: [Auth - CA3S]
+      responses:
+        "200": { description: User details }
+
+  /authenticate:
+    get:
+      summary: Authenticate user
+      tags: [Auth - CA3S]
+      responses:
+        "200": { description: Authentication result }
+
+  /getRelatedTenantsMapping:
+    post:
+      summary: Get related tenant mappings
+      tags: [Auth - CA3S]
+      responses:
+        "200": { description: Tenant mapping list }
+
+  /createRelatedTenantsMapping:
+    post:
+      summary: Create related tenant mapping
+      tags: [Auth - CA3S]
+      responses:
+        "200": { description: Created mapping }
+
+  /store/subscribedProducts:
+    get:
+      summary: Get subscribed products for tenant
+      tags: [Store]
+      responses:
+        "200": { description: Product list }
+
+  /store/environments:
+    get:
+      summary: Get environments for tenant
+      tags: [Store]
+      responses:
+        "200": { description: Environment list }
+
+  /uhmapi/addDefaultRulesForAllTenants:
+    put:
+      summary: Add default alarm rules for all tenants
+      tags: [UHM API]
+      responses:
+        "200": { description: OK }
+
+  /uhmapi/addDedicatedInstallationMapping:
+    put:
+      summary: Add dedicated installation mapping
+      tags: [UHM API]
+      responses:
+        "200": { description: OK }
+
+  /uhmapi/addRealmNameMapping:
+    put:
+      summary: Add realm name mapping
+      tags: [UHM API]
+      responses:
+        "200": { description: OK }
+
+  /uhmapi/e2em:
+    put:
+      summary: Add/update E2E monitoring config
+      tags: [UHM API]
+      responses:
+        "200": { description: OK }
+    delete:
+      summary: Delete E2E monitoring config
+      tags: [UHM API]
+      responses:
+        "200": { description: OK }
+
+  /uhmapi/getAllCustomDomainMappings:
+    get:
+      summary: Get all custom domain mappings
+      tags: [UHM API]
+      responses:
+        "200": { description: Domain mapping list }
+
+  /uhmapi/refreshAllCustomDomains:
+    put:
+      summary: Refresh all custom domain mappings
+      tags: [UHM API]
+      responses:
+        "200": { description: OK }
+
+  /uhmapi/getAllLoggedEvents:
+    get:
+      summary: Get all logged events
+      tags: [UHM API]
+      responses:
+        "200": { description: Event list }
+
+  /uhmapi/cleanup/addMetadata:
+    post:
+      summary: Add data cleanup metadata
+      tags: [Data Cleanup]
+      responses:
+        "200": { description: OK }
+
+  /uhmapi/cleanup/getMetadata:
+    get:
+      summary: Get data cleanup metadata
+      tags: [Data Cleanup]
+      responses:
+        "200": { description: Cleanup metadata }
+
+  /uhmapi/cleanup/getJobResults:
+    get:
+      summary: Get data cleanup job results
+      tags: [Data Cleanup]
+      responses:
+        "200": { description: Job results }
+
+  /uhmapi/cleanup/addConfig:
+    post:
+      summary: Add data cleanup job config
+      tags: [Data Cleanup]
+      responses:
+        "200": { description: OK }
+
+  /uhmapi/cleanup/getJobConfig:
+    get:
+      summary: Get data cleanup job config
+      tags: [Data Cleanup]
+      responses:
+        "200": { description: Job config }
+
+  /uhmapi/cleanup/deleteMetadataByTenantId:
+    delete:
+      summary: Delete cleanup metadata by tenant
+      tags: [Data Cleanup]
+      responses:
+        "200": { description: OK }
+
+  /uhmapi/cleanup/deleteAllConfig:
+    delete:
+      summary: Delete all cleanup config
+      tags: [Data Cleanup]
+      responses:
+        "200": { description: OK }
+
+  /e2elistener/provisioning/api/stream/contentrefresh:
+    put:
+      summary: Trigger content refresh
+      tags: [E2E Listener]
+      responses:
+        "200": { description: OK }
+
+  /e2elistener/executeCacheRefresh:
+    post:
+      summary: Execute cache refresh
+      tags: [E2E Listener]
+      responses:
+        "200": { description: OK }
+
+  /e2elistener/executeScheduledUHMTask:
+    post:
+      summary: Execute scheduled UHM task
+      tags: [E2E Listener]
+      responses:
+        "200": { description: OK }
+
+  /e2elistener/executeKPIGenerationTask:
+    post:
+      summary: Execute KPI generation task
+      tags: [E2E Listener]
+      responses:
+        "200": { description: OK }
+
+  /rest/uhm/otel/health:
+    post:
+      summary: OTLP health check
+      tags: [Health]
+      responses:
+        "200": { description: OK }
+
+  /health:
+    get:
+      summary: Basic health endpoint
+      tags: [Health]
+      responses:
+        "200": { description: OK }
+
+  /health/ui:
+    post:
+      summary: UI health check with JSON response
+      tags: [Health]
+      responses:
+        "200": { description: Health status JSON }
+
+  /error:
+    get:
+      summary: Error page handler
+      tags: [Utility]
+      responses:
+        "200": { description: Error response }
